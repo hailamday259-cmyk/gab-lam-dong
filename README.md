@@ -7,5 +7,5 @@ Mở `docs/index.html` (GitHub Pages phát hành từ thư mục `docs/`) bằng
 
 ## Trước khi đưa lên mạng
 - Toàn bộ kỷ lục, đơn vị, số liệu, giá, lịch trình, FAQ là dữ liệu minh họa. Thay bằng hồ sơ đã duyệt rồi mới bỏ dải "BẢN DỰNG MẪU".
-- Tranh minh họa SVG thay bằng ảnh thật.
+- Ảnh trong `docs/img/` là ảnh minh họa từ Wikimedia Commons (nhiều ảnh chụp ngoài Lâm Đồng). Thay bằng ảnh thật của từng kỷ lục. Giữ trang nguồn ảnh và `src/credits.json` khi còn dùng.
 - Nút đặt giỏ và gửi kết nối chưa nối máy chủ.

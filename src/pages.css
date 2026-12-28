@@ -110,3 +110,4 @@ section { scroll-margin-top: 90px; }
   .cat-icon span { width: 58px; height: 58px; font-size: 24px; }
   .art-footer .btn { width: 100%; justify-content: center; }
 }
+.demo-strip a, .art-spec a, .footer-bottom a { color: var(--cyan); }

@@ -1,4 +1,5 @@
 """Ghép CSS + dữ liệu + JS vào từng trang: python3 build.py -> thư mục docs/ (mỗi file chạy độc lập)."""
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -26,7 +27,7 @@ def page(file, title, body):
 </head>
 <body>
 <canvas id="gold-canvas"></canvas>
-<div class="demo-strip">BẢN DỰNG MẪU — kỷ lục, đơn vị, số liệu và giá đều là dữ liệu minh họa, chưa được xác lập.</div>
+<div class="demo-strip">BẢN DỰNG MẪU — kỷ lục, đơn vị, số liệu và giá đều là dữ liệu minh họa, chưa được xác lập. Ảnh chỉ để minh họa, <a href="nguon-anh.html">xem nguồn ảnh</a>.</div>
 <header class="header"><div class="header-inner">
   <a class="brand" href="index.html">
     <img class="gab-logo" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23e5be57'/%3E%3Ctext x='20' y='25' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23070d19'%3EGAB%3C/text%3E%3C/svg%3E">
@@ -50,7 +51,7 @@ def page(file, title, body):
     <div><div class="footer-title">Hệ sinh thái</div><ul class="footer-links"><li><a href="https://stephensouth13.github.io/gab-trading/index.html" target="_blank" rel="noopener">Cộng đồng Kỷ lục gia ↗</a></li><li><a href="https://stephensouth13.github.io/gab-trading/trading.html" target="_blank" rel="noopener">GAB Trading ↗</a></li></ul></div>
     <div><div class="footer-title">Xác thực</div><p class="footer-note">Chỉ công bố kỷ lục sau khi có nguồn và minh chứng được duyệt.</p></div>
   </div>
-  <div class="footer-bottom"><span>© 2026 GAB · Bản mẫu.</span><span>Navy – Gold – Blue Heritage</span></div>
+  <div class="footer-bottom"><span>© 2026 GAB · Bản mẫu.</span><span><a href="nguon-anh.html">Nguồn ảnh &amp; giấy phép</a></span></div>
 </footer>
 
 <div class="backdrop" id="backdrop" data-action="close-cart"></div>
@@ -212,7 +213,16 @@ EXPLORE = f"""
 {partners}
 """
 
+credits = json.loads(read("credits.json"))
+CREDITS = ('<section class="block">' + head("Nguồn ảnh và giấy phép", "Ảnh lấy từ Wikimedia Commons, đã thu nhỏ và nén, khi hiển thị có thể bị cắt cho vừa khung. Ảnh giấy phép CC BY-SA sau chỉnh sửa vẫn theo cùng giấy phép. Ảnh chỉ để minh họa, không phải ảnh của các kỷ lục mẫu.")
+           + '<div class="gallery-grid">' + "".join(
+               f'<article class="art-card"><div class="art-stage still"><img src="img/{c["file"]}.jpg" alt="{c["subject"]}" loading="lazy"></div>'
+               f'<div class="art-body"><div><h3 class="art-title">{c["subject"]}</h3><p class="art-spec">Chụp tại: {c["where"]}<br>Tác giả: '
+               + (f'<a href="{c["author_url"]}" target="_blank" rel="noopener">{c["author"]}</a>' if "author_url" in c else c["author"])
+               + f'<br><a href="{c["source"]}" target="_blank" rel="noopener">Ảnh gốc</a> · <a href="{c["license_url"]}" target="_blank" rel="noopener">{c["license"]}</a></p></div></div></article>'
+               for c in credits) + '</div></section>')
+
 DIST.mkdir(exist_ok=True)
-for file, title, body in [("index.html", "Trang chủ", HOME), ("tour-trai-nghiem.html", "Tour trải nghiệm", TOUR), ("kham-pha.html", "Khám phá kỷ lục GAB", EXPLORE)]:
+for file, title, body in [("nguon-anh.html", "Nguồn ảnh", CREDITS), ("index.html", "Trang chủ", HOME), ("tour-trai-nghiem.html", "Tour trải nghiệm", TOUR), ("kham-pha.html", "Khám phá kỷ lục GAB", EXPLORE)]:
     (DIST / file).write_text(page(file, title, body), encoding="utf-8")
     print("docs/" + file)
