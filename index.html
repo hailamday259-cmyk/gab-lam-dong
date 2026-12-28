@@ -674,12 +674,13 @@ section { scroll-margin-top: 90px; }
   .cat-icon span { width: 58px; height: 58px; font-size: 24px; }
   .art-footer .btn { width: 100%; justify-content: center; }
 }
+.demo-strip a, .art-spec a, .footer-bottom a { color: var(--cyan); }
 
 </style>
 </head>
 <body>
 <canvas id="gold-canvas"></canvas>
-<div class="demo-strip">BẢN DỰNG MẪU — kỷ lục, đơn vị, số liệu và giá đều là dữ liệu minh họa, chưa được xác lập.</div>
+<div class="demo-strip">BẢN DỰNG MẪU — kỷ lục, đơn vị, số liệu và giá đều là dữ liệu minh họa, chưa được xác lập. Ảnh chỉ để minh họa, <a href="nguon-anh.html">xem nguồn ảnh</a>.</div>
 <header class="header"><div class="header-inner">
   <a class="brand" href="index.html">
     <img class="gab-logo" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23e5be57'/%3E%3Ctext x='20' y='25' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23070d19'%3EGAB%3C/text%3E%3C/svg%3E">
@@ -750,7 +751,7 @@ section { scroll-margin-top: 90px; }
     <div><div class="footer-title">Hệ sinh thái</div><ul class="footer-links"><li><a href="https://stephensouth13.github.io/gab-trading/index.html" target="_blank" rel="noopener">Cộng đồng Kỷ lục gia ↗</a></li><li><a href="https://stephensouth13.github.io/gab-trading/trading.html" target="_blank" rel="noopener">GAB Trading ↗</a></li></ul></div>
     <div><div class="footer-title">Xác thực</div><p class="footer-note">Chỉ công bố kỷ lục sau khi có nguồn và minh chứng được duyệt.</p></div>
   </div>
-  <div class="footer-bottom"><span>© 2026 GAB · Bản mẫu.</span><span>Navy – Gold – Blue Heritage</span></div>
+  <div class="footer-bottom"><span>© 2026 GAB · Bản mẫu.</span><span><a href="nguon-anh.html">Nguồn ảnh &amp; giấy phép</a></span></div>
 </footer>
 
 <div class="backdrop" id="backdrop" data-action="close-cart"></div>
@@ -859,26 +860,8 @@ const ARTICLES = [
   { art: "barrel", tag: "Mua sắm", title: "Chọn đặc sản từ đơn vị giữ kỷ lục", text: "Cách đọc nhãn, hạn dùng và đóng gói mang lên máy bay." }
 ];
 
-/* Tranh minh họa vẽ bằng SVG, dùng tạm đến khi có ảnh thật */
-function art(kind) {
-  const G = "#e5be57", H = "#ffea9f", C = "#38bdf8";
-  const hills = (a, b) => `<path d="M0 420Q200 ${a} 420 400T800 380V600H0Z" fill="#12315a"/><path d="M0 500Q250 ${b} 500 470T800 480V600H0Z" fill="#0b2143"/>`;
-  const rows = f => Array.from({ length: 7 }, (_, i) => f(i)).join("");
-  const scenes = {
-    tea: hills(250, 370) + rows(i => `<path d="M-20 ${430 + i * 28}Q400 ${330 + i * 34} 820 ${440 + i * 26}" stroke="#2f9e74" stroke-width="12" fill="none" opacity="${.95 - i * .08}"/>`),
-    flower: hills(330, 420) + rows(i => rows(j => `<circle cx="${40 + j * 120 + (i % 2) * 55}" cy="${380 + i * 34}" r="${15 + i}" fill="${["#60a5fa", "#a78bfa", "#dbeafe", "#38bdf8"][(i + j) % 4]}" opacity=".9"/>`)),
-    coffee: `<path d="M270 320h260l-24 190q-106 34-212 0Z" fill="${G}"/><path d="M522 355q90 0 70 62t-84 50" stroke="${G}" stroke-width="24" fill="none"/><path d="M300 250h200l14 70H286Z" fill="${H}"/><path d="M350 225q-35-45 5-80t0-75M440 225q-35-45 5-80t0-75" stroke="#dbeafe" stroke-width="10" fill="none" opacity=".5"/>`,
-    gong: hills(380, 440) + [[180, 300, 75], [330, 240, 100], [520, 280, 88], [660, 350, 64]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#8a6420" stroke="${G}" stroke-width="10"/><circle cx="${x}" cy="${y}" r="${r * .34}" fill="${G}"/>`).join(""),
-    cave: `<path d="M0 600V190Q180 40 400 90T800 200V600Z" fill="#1b2a4a"/><path d="M130 600Q140 270 400 250T680 600Z" fill="#040812"/><path d="M230 600Q260 370 410 360T590 600Z" fill="#7c3a10"/><path d="M320 600Q350 450 420 450T500 600Z" fill="${G}"/>`,
-    kite: `<path d="M0 450Q220 340 470 450T800 400V600H0Z" fill="#b7822f"/><path d="M0 520Q300 430 800 520V600H0Z" fill="#8a5d1d"/>` + [[190, 170, 1, C], [420, 100, 1.4, H], [610, 230, .8, "#f472b6"], [320, 290, .6, "#34d399"]].map(([x, y, s, c]) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-60L45 0 0 60-45 0Z" fill="${c}"/><path d="M0 60q30 50-5 100t10 80" stroke="${c}" stroke-width="4" fill="none"/></g>`).join(""),
-    barrel: hills(400, 470) + `<path d="M255 150q145-35 290 0 55 150 0 330-145 35-290 0-55-180 0-330Z" fill="#8a5626"/>` + [190, 300, 425].map(y => `<path d="M230 ${y}q170 35 340 0" stroke="${G}" stroke-width="18" fill="none"/>`).join("") + `<ellipse cx="400" cy="150" rx="145" ry="30" fill="#5b3716"/>`,
-    mosaic: `<rect x="150" y="90" width="500" height="380" fill="none" stroke="${G}" stroke-width="18"/>` + rows(i => Array.from({ length: 10 }, (_, j) => `<ellipse cx="${192 + j * 46}" cy="${135 + i * 48}" rx="17" ry="21" fill="${["#3b1f0d", "#6b3d1e", "#a9713f", "#d9a866"][Math.min(3, Math.max(0, Math.round(2.2 + Math.sin(j / 1.6) * 1.2 - i * .4)))]}"/>`).join("")),
-    longhouse: hills(300, 430) + `<path d="M90 290L170 180H630L710 290Z" fill="#b7822f"/><path d="M130 290h540v120H130Z" fill="#6b3d1e"/>` + rows(i => `<path d="M${165 + i * 72} 325h40v55h-40Z" fill="${H}"/><path d="M${150 + i * 82} 410v65" stroke="#6b3d1e" stroke-width="14"/>`),
-    waterfall: hills(250, 400) + `<path d="M310 190h180l60 290H250Z" fill="#7dd3fc"/>` + rows(i => `<path d="M${320 + i * 27} 200l${-30 + i * 10} 275" stroke="#fff" stroke-width="5" opacity=".65"/>`) + `<ellipse cx="400" cy="500" rx="230" ry="44" fill="${C}" opacity=".75"/>`
-  };
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a36"/><stop offset="1" stop-color="#1d4b7a"/></linearGradient></defs><rect width="800" height="600" fill="url(#s)"/><circle cx="560" cy="85" r="40" fill="${H}" opacity=".85"/>${scenes[kind]}</svg>`);
-}
+/* Ảnh thật trong docs/img/, nguồn và giấy phép ở src/credits.json */
+const art = kind => `img/${kind}.jpg`;
 
 (() => {
   const $ = id => document.getElementById(id);
