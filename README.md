@@ -1,6 +1,6 @@
 # GAB Kỷ Lục Lâm Đồng — bản dựng mẫu (style design-gab-heritage)
 
-Mở `docs/index.html` (GitHub Pages phát hành từ thư mục `docs/`) bằng trình duyệt. Ba trang: Trang chủ, Tour trải nghiệm, Khám phá kỷ lục GAB.
+Mở `docs/index.html` (GitHub Pages phát hành từ thư mục `docs/`) bằng trình duyệt. `docs/index.html` là bản mẫu mới: liên kết kỷ lục tỉnh với Kỷ lục gia, có Phòng 3D. File này dựng riêng, `build.py` không ghi đè. `build.py` chỉ dựng các trang còn lại: Tour trải nghiệm, Khám phá kỷ lục GAB, Nguồn ảnh.
 
 - Sửa dữ liệu (kỷ lục, tour, giỏ, đối tác): `src/data.js`, rồi chạy `python3 build.py`.
 - Đổi tỉnh: ngoài `src/data.js`, sửa các câu chữ có tên tỉnh trong `build.py` và khóa giỏ hàng trong `src/app.js`.

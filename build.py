@@ -223,6 +223,7 @@ CREDITS = ('<section class="block">' + head("Nguồn ảnh và giấy phép", "�
                for c in credits) + '</div></section>')
 
 DIST.mkdir(exist_ok=True)
-for file, title, body in [("nguon-anh.html", "Nguồn ảnh", CREDITS), ("index.html", "Trang chủ", HOME), ("tour-trai-nghiem.html", "Tour trải nghiệm", TOUR), ("kham-pha.html", "Khám phá kỷ lục GAB", EXPLORE)]:
+# docs/index.html là bản mẫu liên kết Kỷ lục gia + Phòng 3D (file dựng riêng), build này không ghi đè.
+for file, title, body in [("nguon-anh.html", "Nguồn ảnh", CREDITS), ("tour-trai-nghiem.html", "Tour trải nghiệm", TOUR), ("kham-pha.html", "Khám phá kỷ lục GAB", EXPLORE)]:
     (DIST / file).write_text(page(file, title, body), encoding="utf-8")
     print("docs/" + file)
